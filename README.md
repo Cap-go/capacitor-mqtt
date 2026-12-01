@@ -60,7 +60,7 @@ This plugin provides a complete MQTT client implementation for Capacitor apps, s
 
 <br>
 
-This plugin is compatible with Capacitor 8 and above.
+This plugin is compatible with Capacitor 9 and above.
 
 
 **PR's are greatly appreciated.**
@@ -75,6 +75,28 @@ This plugin is compatible with Capacitor 8 and above.
 - Connection loss detection
 - Clean session management
 - Keep-alive interval configuration
+
+## Compatibility
+
+| Plugin version | Capacitor compatibility | Maintained |
+| -------------- | ----------------------- | ---------- |
+| v9.\*.\*       | v9.\*.\*                | ✅          |
+| v8.\*.\*       | v8.\*.\*                | On demand   |
+
+> **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (for example, plugin v9 for Capacitor 9).
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-mqtt` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-mqtt@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Installation
 
