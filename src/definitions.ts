@@ -53,4 +53,12 @@ export interface MqttBridgePlugin {
 
   // Method to add an event listener for the "onMessageArrived" event
   addListener(eventName: 'onMessageArrived', listener: onMessageArrivedListener): Promise<PluginListenerHandle>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.0.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }

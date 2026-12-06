@@ -55,4 +55,8 @@ export class MqttBridgeWeb extends WebPlugin implements MqttBridgePlugin {
     // Throw an error indicating that this method is not implemented
     throw new Error('Method not implemented.');
   }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
 }

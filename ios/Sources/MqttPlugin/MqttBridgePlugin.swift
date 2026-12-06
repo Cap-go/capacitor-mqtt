@@ -20,8 +20,11 @@ public class MqttBridgePlugin: CAPPlugin, CAPBridgedPlugin, CocoaMQTTDelegate {
         CAPPluginMethod(name: "connect", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "disconnect", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "subscribe", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "publish", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "publish", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+
+    private let pluginVersion: String = "9.0.0"
 
     private var mqttClient: CocoaMQTT?
     private var pendingConnectCall: CAPPluginCall?
@@ -311,5 +314,9 @@ public class MqttBridgePlugin: CAPPlugin, CAPBridgedPlugin, CocoaMQTTDelegate {
         default:
             return nil
         }
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 }

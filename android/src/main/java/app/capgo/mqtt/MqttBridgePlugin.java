@@ -26,6 +26,8 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "MqttBridge")
 public class MqttBridgePlugin extends Plugin {
 
+    private final String pluginVersion = "9.0.0";
+
     // Create an instance of MqttBridge to handle MQTT functionality
     private MqttBridge mqttBridge;
 
@@ -83,6 +85,17 @@ public class MqttBridgePlugin extends Plugin {
             notifyListeners(eventName, val);
         } catch (Exception e) {
             Log.e("MqttBridgePlugin", "Error in handleCallback", e);
+        }
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
         }
     }
 }
