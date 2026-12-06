@@ -26,7 +26,7 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "MqttBridge")
 public class MqttBridgePlugin extends Plugin {
 
-    private final String pluginVersion = "9.0.0";
+    private final String pluginVersion = "9.1.0";
 
     // Create an instance of MqttBridge to handle MQTT functionality
     private MqttBridge mqttBridge;
