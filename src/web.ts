@@ -5,7 +5,7 @@ import type { MqttBridgePlugin } from './definitions';
 // Define the MqttBridgeWeb class that implements the MqttBridgePlugin interface
 export class MqttBridgeWeb extends WebPlugin implements MqttBridgePlugin {
   // Implement the `connect` method from the `MqttBridgePlugin` interface
-  connect(options: {
+  connect(_options: {
     serverURI: string;
     port: number;
     clientId: string;
@@ -22,8 +22,6 @@ export class MqttBridgeWeb extends WebPlugin implements MqttBridgePlugin {
       setRetained: boolean;
     };
   }): Promise<any> {
-    // Log the `options` parameter
-    console.log(options);
     // Throw an error indicating that this method is not implemented
     throw new Error('Method not implemented.');
   }
@@ -35,24 +33,24 @@ export class MqttBridgeWeb extends WebPlugin implements MqttBridgePlugin {
   }
 
   // Implement the `subscribe` method from the `MqttBridgePlugin` interface
-  subscribe(options: { topic: string; qos: number }): Promise<{ topic: string; qos: number }> {
-    // Log the `options` parameter
-    console.log(options);
+  subscribe(_options: { topic: string; qos: number }): Promise<{ topic: string; qos: number }> {
     // Throw an error indicating that this method is not implemented
     throw new Error('Method not implemented.');
   }
 
   // Implement the `publish` method from the `MqttBridgePlugin` interface
-  publish(options: { topic: string; payload: string; qos: number; retained: boolean }): Promise<{
+  publish(_options: { topic: string; payload: string; qos: number; retained: boolean }): Promise<{
     topic: string;
     payload: string;
     qos: number;
     retained: boolean;
     messageId: any;
   }> {
-    // Log the `options` parameter
-    console.log(options);
     // Throw an error indicating that this method is not implemented
     throw new Error('Method not implemented.');
+  }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
   }
 }
