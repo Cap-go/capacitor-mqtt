@@ -4,7 +4,6 @@ import type { MqttBridgePlugin } from './definitions';
 
 const MqttBridge = registerPlugin<MqttBridgePlugin>('MqttBridge', {
   web: () => import('./web').then((m) => new m.MqttBridgeWeb()),
-  android: () => import('./web').then((m) => new m.MqttBridgeWeb()),
 });
 
 export * from './definitions';
